@@ -6,10 +6,10 @@ function LoginPage({onLogin}){
 	const [password, setPassword]=useState('')
 	const [error, setError]=useState('')
 	
-	const handleSubmit=(e)=>{
+	const handleSubmit= async (e)=>{
 		e.preventDefault()
 		
-		const success=onLogin(username, password)
+		const success= await onLogin(username, password)
 		
 		if(!success){
 			setError('invalid username or password')
@@ -53,10 +53,6 @@ function LoginPage({onLogin}){
 				
 			  </form>
 			  
-			  <div className="mt-3 small text-muted">
-			     <div>Admin: admin / 1234</div>
-				 <div>Waiter: waiter / 1234</div>
-			  </div>
 			  
 			</div>
 		</div>	   

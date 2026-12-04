@@ -7,6 +7,8 @@ import AdminPage from './pages/AdminPage'
 import LoginPage from './pages/LoginPage'
 import TablesPage from './pages/TablesPage'
 import {fetchOrders, createOrder, deleteOrderById} from './services/orderService'
+import {loginRequest, fetchProfile} from './services/authService'
+
 
 function App() {
 	
@@ -25,8 +27,16 @@ function App() {
    
    const [user, setUser]=useState(()=>{
 	   const savedUser=localStorage.getItem('user')
-	   return savedUser ? JSON.parse(savedUser) : null
+	   if(!savedUser) return null
+	   const parsed = JSON.parse(savedUser)
+	   return parsed.expiresAt > Date.now() ? parsed : null
    })
+   
+   
+   useEffect(() => {
+	   if(!user?.token) return
+	   fetchProfile(user.token).catch(() => logout())
+   }, [])
   
   
 
@@ -99,17 +109,23 @@ const saveUser=(newUser)=>{
 	setUser(newUser)
 }
 
-const login=(username, password)=>{
-	if(username==='admin' && password==='1234'){
-		saveUser({username: 'admin', role: 'admin'})
-		return true
+const login= async(username, password)=>{
+	
+	try{
+		const data = await loginRequest(username, password)
+		saveUser({
+			name: data.user.name,
+			username: data.user.username,
+			role: data.user.role.toLowerCase(),
+			token: data.token,
+			expiresAt: Date.now() + data.expiresIn
+		})
+		return true	
+	}catch(error){
+		console.error('Login error:', error)
+		return false
 	}
 	
-	if(username==='waiter' && password==='1234'){
-		saveUser({username: 'waiter', role: 'waiter'})
-		return true
-	}
-	return false
 }
 
 
