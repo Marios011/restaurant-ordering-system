@@ -95,7 +95,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
                 <div>
                   <h2 className="mb-1">Order #{selectedOrder.id}</h2>
                   <p className="mb-0">
-                    <strong>Table:</strong> {selectedOrder.tableNumber}
+                    <strong>Table:</strong> {selectedOrder.table}
                   </p>
                 </div>
                 <div className="d-flex align-items-center gap-2">
