@@ -6,7 +6,7 @@ import CreateOrderPage from './pages/CreateOrderPage'
 import AdminPage from './pages/AdminPage'
 import LoginPage from './pages/LoginPage'
 import TablesPage from './pages/TablesPage'
-import {fetchOrders, createOrder, deleteOrderById} from './services/orderService'
+import {fetchOrders, createOrder, deleteOrderById, payOrderById} from './services/orderService'
 import {loginRequest, fetchProfile} from './services/authService'
 
 
@@ -64,44 +64,28 @@ function App() {
     if(!createdOrder?.id){
 		throw new Error('The server did not confirm the saved order.')
 	}
-		setOrders((prevOrders)=> [...prevOrders, {...orderData, ...createdOrder, items: orderData.items}])
+		setOrders(await fetchOrders())
   }
   
   
-  const payOrder=(orderId, paymentMethod)=>{
-	  setOrders((prevOrders) =>
-	   prevOrders.map((order)=>
-		order.id===orderId
-			?{
-				...order,
-				status: 'Paid',
-				paymentMethod,
-			}
-			:order
-	  )
-	)  
-  }
-  
-  
-  const removeItemFromOrder = (orderId, itemIndex) => {
-    setOrders((prevOrders) =>
-    prevOrders.map((order) => {
-      if (order.id !== orderId) return order
-
-      const updatedItems = order.items.filter((_, index) => index !== itemIndex)
-      const updatedTotal = updatedItems.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      )
-
-      return {
-        ...order,
-        items: updatedItems,
-        total: updatedTotal,
-      }
-    })
-  )
+  const payOrder = async (orderId, paymentMethod) => {
+	try {
+		await payOrderById(orderId, paymentMethod)
+		setOrders(await fetchOrders())
+	} catch (error) {
+		console.error('error paying order:', error)
+	}
 }
+  
+  
+	const removeItemFromOrder = async (orderId, itemId) => {
+		try {
+			await removeOrderItem(orderId, itemId)
+			setOrders(await fetchOrders())
+		} catch (error) {
+			console.error('error removing item:', error)
+		}
+	}
 
 
 const saveUser=(newUser)=>{

@@ -162,6 +162,7 @@ function CreateOrderPage({ addOrder }) {
 
     const newOrder = {
       tableId: selectedTable.id,
+	  tableName: `Table ${selectedTable.tableNumber}`,
       items: orderItems,
       total,
       status: 'Open',

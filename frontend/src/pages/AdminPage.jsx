@@ -1,22 +1,13 @@
 function AdminPage({orders, logout}){
 	
-	const paidOrders=orders.filter((order)=>order.status==='paid')
+	const paidOrders = orders.filter((order) => order.status === 'PAID')
 	
 	
 	return(
 		<div className="container mt-4">
 		  <div className="d-flex justify-content-between align-items-center mb-4">
 			<h2>Admin</h2>
-			<button type="button" className="btn btn-outline-dark btn-sm" onClick={() => {
-               const confirmed = window.confirm('Are you sure you want to logout?')
 
-			   if (confirmed) {
-                  logout()
-                }
-			  }}
-			>
-				Logout
-			</button>
 		  </div>
 			
 			{paidOrders.length===0?(
@@ -31,7 +22,7 @@ function AdminPage({orders, logout}){
 					    <div>
 						  <h5 className="mb-1">Order #{order.id}</h5>
 						  <p className="mb-0">
-						    <strong>Table:</strong> {order.table}
+						    <strong>Table:</strong> {order.tableName ?? `Table ${order.tableId}`}
 						  </p>
 						</div>
 						
@@ -52,7 +43,7 @@ function AdminPage({orders, logout}){
 					   >
 					    <div>
 						  <div>
-						    {item.name} x {item.quantity}
+						    {item.quantity} {item.name} 
 						  </div>
 						  
 						  {item.note && (

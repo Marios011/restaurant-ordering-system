@@ -24,7 +24,7 @@ export async function loginRequest(username, password){
 export async function fetchProfile(token){
 	
 	const response = await fetch(`${BASE_URL}/profile`,{
-		headers: {Authrization: `Bearer ${token}`},
+		headers: {Authorization: `Bearer ${token}`},
 	})
 	
 	if(!response.ok){

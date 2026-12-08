@@ -1,6 +1,17 @@
 const BASE_URL = 'http://localhost:9000/api/orders'
 
 
+function normalizeOrder(order) {
+	return {
+		...order,
+		items: (order.items || []).map((item) => ({
+			...item,
+			name: item.menuItemName ?? item.name,
+			price: item.menuItemPrice ?? item.price,
+		})),
+	}
+}
+
 export async function fetchOrders(){
 	const response = await fetch(BASE_URL)
 	
@@ -8,7 +19,8 @@ export async function fetchOrders(){
 		throw new Error('Failed to fetch orders')
 	}
 	
-	return response.json()
+	const orders = await response.json()
+	return orders.map(normalizeOrder)
 }
 
 
@@ -29,30 +41,33 @@ export async function createOrder(orderData){
 	return response.json()
 }
 
-/*
 
-export async function updateOrderPayment(orderId, paymentMethod){
-	const response=await fetch(`${BASE_URL}/${orderId}/pay`, {
+export async function payOrderById(orderId, paymentMethod){
+	const response = await fetch(`${BASE_URL}/${orderId}/pay`, {
 		method: 'PUT',
-		headers: {
-			'Content-Type': 'application/json',
-		},
-		
-		body: JSON.stringify({
-			status: 'paid',
-			paymentMethod,
-		}),
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ paymentMethod }),
 	})
-	
+
+	if(!response.ok){
+		throw new Error(`Failed to pay order (HTTP ${response.status})`)
+	}
+
+	return response.json()
+}
+
+
+
+export async function removeOrderItem(orderId, itemId){
+	const response = await fetch(`${BASE_URL}/${orderId}/items/${itemId}`, {method: 'DELETE'})
 	
 	if(!response.ok){
-		throw new Error('Failed to pay order')
+		throw new Error(`Failed to remove item (HTTP ${response.status})`)
 	}
 	
 	return response.json()
 }
 
-*/
 
 export async function deleteOrderById(orderId){
 	const response = await fetch(`${BASE_URL}/${orderId}`, {

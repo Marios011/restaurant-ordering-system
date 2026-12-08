@@ -35,16 +35,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
         <div className="col-md-4 border-end">
           <div className="d-flex justify-content-between align-items-center mb-3">
             <h2 className="btn btn-outline-secondary">Open Orders</h2>
-			<button type="button" className="btn btn-outline-dark btn-sm" onClick={() => {
-               const confirmed = window.confirm('Are you sure you want to logout?')
-
-			   if (confirmed) {
-                  logout()
-                }
-			  }}
-			>
-				Logout
-			</button>
+			
           </div>
 
           {openOrders.length === 0 ? (
@@ -70,7 +61,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
 				  }}
                 >
                   <div className="d-flex justify-content-between">
-                    <strong>{order.table}</strong>
+                    <strong>{order.tableName ?? `Table ${order.tableId}`}</strong>
                     <span>€{order.total.toFixed(2)}</span>
                   </div>
                   <div className="small">
@@ -95,7 +86,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
                 <div>
                   <h2 className="mb-1">Order #{selectedOrder.id}</h2>
                   <p className="mb-0">
-                    <strong>Table:</strong> {selectedOrder.table}
+                    <strong></strong> {selectedOrder.tableName ?? `Table ${selectedOrder.tableId}`}
                   </p>
                 </div>
                 <div className="d-flex align-items-center gap-2">
@@ -145,7 +136,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
 					  >
                         <div>
 							<div>
-								{item.name} x {item.quantity}
+								{item.quantity}  {item.name}
 							</div>
 
 						{item.note && (
@@ -173,7 +164,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
 							)
 
 						if (confirmed) {
-							removeItemFromOrder(selectedOrder.id, selectedItemIndex)
+							removeItemFromOrder(selectedOrder.id, selectedItem.id)
 							setSelectedItemIndex(null)
 						}
 						}}
