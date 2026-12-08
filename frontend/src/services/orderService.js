@@ -1,4 +1,9 @@
+import { authFetch } from './apiClient'
+
+
 const BASE_URL = 'http://localhost:9000/api/orders'
+
+const response = await authFetch(BASE_URL)
 
 
 function normalizeOrder(order) {

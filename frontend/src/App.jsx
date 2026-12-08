@@ -6,7 +6,7 @@ import CreateOrderPage from './pages/CreateOrderPage'
 import AdminPage from './pages/AdminPage'
 import LoginPage from './pages/LoginPage'
 import TablesPage from './pages/TablesPage'
-import {fetchOrders, createOrder, deleteOrderById, payOrderById} from './services/orderService'
+import {fetchOrders, createOrder, deleteOrderById, payOrderById,removeOrderItem} from './services/orderService'
 import {loginRequest, fetchProfile} from './services/authService'
 
 
