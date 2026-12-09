@@ -37,6 +37,15 @@ function App() {
 	   if(!user?.token) return
 	   fetchProfile(user.token).catch(() => logout())
    }, [])
+   
+   useEffect(() => {
+		const handleUnauthorized = () => {
+		localStorage.removeItem('user')
+		setUser(null)
+	}
+		window.addEventListener('auth:unauthorized', handleUnauthorized)
+		return () => window.removeEventListener('auth:unauthorized', handleUnauthorized)
+	}, [])
   
   
 

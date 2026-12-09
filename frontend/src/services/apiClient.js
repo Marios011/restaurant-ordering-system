@@ -3,14 +3,20 @@ function getToken() {
 	return saved ? JSON.parse(saved).token : null
 }
 
-export function authFetch(url, options = {}) {
+export async function authFetch(url, options = {}) {
 	const token = getToken()
 
-	return fetch(url, {
+	const response = await fetch(url, {
 		...options,
 		headers: {
 			...options.headers,
 			...(token ? { Authorization: `Bearer ${token}` } : {}),
 		},
 	})
+
+	if (response.status === 401 && token) {
+		window.dispatchEvent(new Event('auth:unauthorized'))
+	}
+
+	return response
 }

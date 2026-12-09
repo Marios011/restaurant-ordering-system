@@ -6,7 +6,7 @@ const response = await authFetch(BASE_URL)
 
 export async function fetchTables(){
 	
-	const response = await fetch(BASE_URL)
+	const response = await authFetch(BASE_URL)
 	
 	if(!response.ok){
 		

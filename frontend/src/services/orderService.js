@@ -18,7 +18,7 @@ function normalizeOrder(order) {
 }
 
 export async function fetchOrders(){
-	const response = await fetch(BASE_URL)
+	const response = await authFetch(BASE_URL)
 	
 	if(!response.ok){
 		throw new Error('Failed to fetch orders')
@@ -31,7 +31,7 @@ export async function fetchOrders(){
 
 export async function createOrder(orderData){
 	
-	const response = await fetch(BASE_URL, {
+	const response = await authFetch(BASE_URL, {
 		method: 'POST',
 		headers: {
 			'Content-type': 'application/json',
@@ -48,7 +48,7 @@ export async function createOrder(orderData){
 
 
 export async function payOrderById(orderId, paymentMethod){
-	const response = await fetch(`${BASE_URL}/${orderId}/pay`, {
+	const response = await authFetch(`${BASE_URL}/${orderId}/pay`, {
 		method: 'PUT',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({ paymentMethod }),
@@ -64,7 +64,7 @@ export async function payOrderById(orderId, paymentMethod){
 
 
 export async function removeOrderItem(orderId, itemId){
-	const response = await fetch(`${BASE_URL}/${orderId}/items/${itemId}`, {method: 'DELETE'})
+	const response = await authFetch(`${BASE_URL}/${orderId}/items/${itemId}`, {method: 'DELETE'})
 	
 	if(!response.ok){
 		throw new Error(`Failed to remove item (HTTP ${response.status})`)
@@ -75,7 +75,7 @@ export async function removeOrderItem(orderId, itemId){
 
 
 export async function deleteOrderById(orderId){
-	const response = await fetch(`${BASE_URL}/${orderId}`, {
+	const response = await authFetch(`${BASE_URL}/${orderId}`, {
 		method: 'DELETE',
 	})
 	
