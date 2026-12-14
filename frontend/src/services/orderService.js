@@ -83,3 +83,21 @@ export async function deleteOrderById(orderId){
 		throw new Error('Failed to delete order')
 	}
 }
+
+
+
+export async function addItemsToOrder(orderId, items){
+	const response = await authFetch(`${BASE_URL}/${orderId}/items`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(
+			items.map(({ menuItemId, quantity, note }) => ({ menuItemId, quantity, note }))
+		),
+	})
+
+	if(!response.ok){
+		throw new Error(`Failed to add items (HTTP ${response.status})`)
+	}
+
+	return response.json()
+}

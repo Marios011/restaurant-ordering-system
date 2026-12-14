@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import AddItemsModal from '../components/AddItemsModal'
 
-function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, logout }) {
+function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, addItems, logout }) {
   
   const [selectedOrder, setSelectedOrder] = useState(null)
   const [showPaymentOptions, setShowPaymentOptions] = useState(false)
   const [selectedItemIndex, setSelectedItemIndex] = useState(null)
-  
-  const openOrders=orders.filter((order)=>order.status==='Open')
+  const [showAddItems, setShowAddItems] = useState(false)
+  const openOrders = orders.filter(
+    (order) => typeof order.status === 'string' && order.status.toLowerCase() === 'open'
+  )
 
   useEffect(() => {
 	 
@@ -111,8 +114,7 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
 					<button
 						type="button"
 						className="btn btn-primary btn-sm"
-						onClick={() => {
-						}}
+						onClick={() => setShowAddItems(true)}
 					>
 						+
 					</button>
@@ -235,6 +237,13 @@ function DashboardPage({ orders, deleteOrder, payOrder, removeItemFromOrder, log
           )}
         </div>
       </div>
+	  {showAddItems && selectedOrder && (
+        <AddItemsModal
+         orderId={selectedOrder.id}
+         onAdd={addItems}
+         onClose={() => setShowAddItems(false)}
+        />
+     )}
     </div>
   )
 }

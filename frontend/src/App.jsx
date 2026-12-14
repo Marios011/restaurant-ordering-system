@@ -6,7 +6,7 @@ import CreateOrderPage from './pages/CreateOrderPage'
 import AdminPage from './pages/AdminPage'
 import LoginPage from './pages/LoginPage'
 import TablesPage from './pages/TablesPage'
-import {fetchOrders, createOrder, deleteOrderById, payOrderById,removeOrderItem} from './services/orderService'
+import {fetchOrders, createOrder, deleteOrderById, payOrderById,removeOrderItem,addItemsToOrder} from './services/orderService'
 import {loginRequest, fetchProfile} from './services/authService'
 
 
@@ -22,6 +22,11 @@ function App() {
 	  }catch(error){
 		  console.error('error deleting order:', error)
 	  }
+   }
+   
+   const addItems = async (orderId, items) => {
+	  await addItemsToOrder(orderId, items)
+	  setOrders(await fetchOrders())
    }
    
    
