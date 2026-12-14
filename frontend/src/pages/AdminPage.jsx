@@ -1,3 +1,6 @@
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom'
+
 function AdminPage({orders, logout}){
 	
 	const paidOrders = orders.filter((order) => order.status === 'PAID')
@@ -6,7 +9,14 @@ function AdminPage({orders, logout}){
 	return(
 		<div className="container mt-4">
 		  <div className="d-flex justify-content-between align-items-center mb-4">
-			<h2>Admin</h2>
+			
+			<Link className="btn btn-outline-dark" to="/AdminSettingsPage">
+              Ξ
+            </Link>
+			
+			<div classname = "outlined-text">
+			 Admin
+			</div>
 
 		  </div>
 			

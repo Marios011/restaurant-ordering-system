@@ -6,6 +6,7 @@ import CreateOrderPage from './pages/CreateOrderPage'
 import AdminPage from './pages/AdminPage'
 import LoginPage from './pages/LoginPage'
 import TablesPage from './pages/TablesPage'
+import AdminSettingsPage from './pages/AdminSettingsPage'
 import {fetchOrders, createOrder, deleteOrderById, payOrderById,removeOrderItem,addItemsToOrder} from './services/orderService'
 import {loginRequest, fetchProfile} from './services/authService'
 
@@ -107,6 +108,8 @@ const saveUser=(newUser)=>{
 	setUser(newUser)
 }
 
+
+
 const login= async(username, password)=>{
 	
 	try{
@@ -145,7 +148,7 @@ const logout=()=>{
 		  }
 		/>
         <Route path="/" element={ user?.role === 'waiter'? (<DashBoardPage orders={orders} deleteOrder={deleteOrder} payOrder={payOrder} logout={logout}
-            	removeItemFromOrder={removeItemFromOrder} /> 
+            	removeItemFromOrder={removeItemFromOrder} addItems={addItems} /> 
 				):(
 				  <Navigate to="/login" />
 				)
@@ -159,6 +162,13 @@ const logout=()=>{
 		  } 
 		/>
 		<Route path="/admin" element={ user?.role === 'admin' ? ( <AdminPage orders={orders} logout={logout} />
+		  ):( 
+		    <Navigate to="/login" />
+		  )
+		 }
+		/>
+		
+		<Route path="/AdminSettingsPage" element={ user?.role === 'admin' ? ( <AdminSettingsPage />
 		  ):( 
 		    <Navigate to="/login" />
 		  )
